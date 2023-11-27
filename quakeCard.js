@@ -1,0 +1,22 @@
+// QuakeCard.js
+import React from "react";
+import { View, Text } from "react-native";
+import { fetchLocationForEarthquake } from "./api";
+import styles from "./styles";
+
+export default function QuakeCard({ item }) {
+  const date = new Date(item.properties.time);
+  const formattedDate = date.toISOString();
+
+  return (
+    <View style={styles.card}>
+      <View style={styles.card2}>
+        <Text style={styles.location}>{fetchLocationForEarthquake(item)}</Text>
+        <Text style={styles.mag}>mag: {item.properties.mag}</Text>
+        <Text style={styles.date}>
+          {formattedDate.split("T")[1].split(".")[0]}
+        </Text>
+      </View>
+    </View>
+  );
+}
