@@ -23,7 +23,7 @@ export const fetchData = (setQuakes) => {
   const today = new Date();
   const todayFormatted = today.toISOString().split("T")[0];
 
-  const quakeAPI = `https://www.seismicportal.eu/fdsnws/event/1/query?start=${todayFormatted}&end=${todayFormatted}&format=json`;
+  const quakeAPI = `https://www.seismicportal.eu/fdsnws/event/1/query?limit=100&start=${todayFormatted}&end=${todayFormatted}&format=json`;
 
   axios
     .get(quakeAPI)

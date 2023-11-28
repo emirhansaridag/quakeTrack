@@ -28,7 +28,7 @@ function MainContainer() {
             if (rn === homeName) {
               iconName = focused ? "home" : "home-outline";
             } else if (rn === detailsName) {
-              iconName = focused ? "list" : "list-outline";
+              iconName = focused ? "earth" : "earth-outline";
             } else if (rn === settingsName) {
               iconName = focused ? "settings" : "settings-outline";
             }

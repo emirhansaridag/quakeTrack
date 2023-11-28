@@ -11,7 +11,9 @@ export default function QuakeCard({ item }) {
   return (
     <View style={styles.card}>
       <View style={styles.card2}>
-        <Text style={styles.location}>{fetchLocationForEarthquake(item)}</Text>
+        <Text style={styles.location}>
+          {fetchLocationForEarthquake(item) || "Loading..."}
+        </Text>
         <Text style={styles.mag}>mag: {item.properties.mag}</Text>
         <Text style={styles.date}>
           {formattedDate.split("T")[1].split(".")[0]}
