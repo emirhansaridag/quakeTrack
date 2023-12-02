@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
 import MapView, { Callout, Marker, PROVIDER_GOOGLE } from "react-native-maps";
 import * as Location from "expo-location";
+import { fetchData } from "../../api";
 
 let locationsOfInterest = [
   {
@@ -26,50 +27,48 @@ let locationsOfInterest = [
 ];
 
 export default function DetailsScreen({ navigation }) {
-  const [userLocation, setUserLocation] = useState();
+  const [quakes, setQuakes] = useState([]);
 
   useEffect(() => {
-    const getPermissions = async () => {
-      let { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== "granted") {
-        console.log("Please grant location permissions");
-        return;
-      }
-
-      let currentLocation = await Location.getCurrentPositionAsync({});
-      setUserLocation(currentLocation);
-      console.log("Location:");
-      console.log(currentLocation);
-    };
-    getPermissions();
+    fetchData(setQuakes);
   }, []);
 
   const showLocationsOfInterest = () => {
-    return locationsOfInterest.map((item, index) => {
+    return quakes.map((item, index) => {
+      const date = new Date(item.properties.time);
+      const formattedDate = date.toISOString();
+      const formattedHours = formattedDate.split("T")[1].split(".")[0];
       return (
         <Marker
           key={index}
-          coordinate={item.location}
-          title={item.title}
-          description={item.description}
+          coordinate={{
+            latitude: item.geometry.coordinates[1],
+            longitude: item.geometry.coordinates[0],
+          }}
+          title={item.properties.flynn_region}
+          description={
+            formattedHours + " mag: " + item.properties.mag.toString()
+          }
         />
       );
     });
   };
   return (
     <View style={styles.container}>
-      {userLocation && (
+      {
         <MapView
           provider={PROVIDER_GOOGLE}
           style={styles.map}
           initialRegion={{
-            latitude: userLocation.coords.latitude,
-            longitude: userLocation.coords.longitude,
+            latitude: -26.852691607783505,
+            latitudeDelta: 27.499085419977938,
+            longitude: 148.1104129487327,
+            longitudeDelta: 15.952148000000022,
           }}
         >
           {showLocationsOfInterest()}
         </MapView>
-      )}
+      }
       <StatusBar style="auto" />
     </View>
   );

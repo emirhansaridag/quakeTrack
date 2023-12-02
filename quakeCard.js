@@ -7,6 +7,7 @@ import styles from "./styles";
 export default function QuakeCard({ item }) {
   const date = new Date(item.properties.time);
   const formattedDate = date.toISOString();
+  const formattedHours = formattedDate.split("T")[1].split(".")[0];
 
   return (
     <View style={styles.card}>
@@ -15,9 +16,7 @@ export default function QuakeCard({ item }) {
           {fetchLocationForEarthquake(item) || "Loading..."}
         </Text>
         <Text style={styles.mag}>mag: {item.properties.mag}</Text>
-        <Text style={styles.date}>
-          {formattedDate.split("T")[1].split(".")[0]}
-        </Text>
+        <Text style={styles.date}>{formattedHours}</Text>
       </View>
     </View>
   );
