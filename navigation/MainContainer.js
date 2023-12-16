@@ -7,11 +7,13 @@ import Ionicons from "react-native-vector-icons/Ionicons";
 import HomeScreen from "./screens/HomeScreen";
 import DetailsScreen from "./screens/DetailsScreen";
 import SettingsScreen from "./screens/SettingsScreen";
+import PrepScreen from "./screens/PrepScreen";
 
 //Screen names
 const homeName = "Home";
-const detailsName = "Details";
+const detailsName = "Map";
 const settingsName = "Settings";
+const prepName = "Life Saver";
 
 const Tab = createBottomTabNavigator();
 
@@ -31,6 +33,8 @@ function MainContainer() {
               iconName = focused ? "earth" : "earth-outline";
             } else if (rn === settingsName) {
               iconName = focused ? "settings" : "settings-outline";
+            } else if (rn === prepName) {
+              iconName = focused ? "alert-circle" : "alert-circle-outline";
             }
 
             return <Ionicons name={iconName} size={size} color={color} />;
@@ -45,6 +49,7 @@ function MainContainer() {
       >
         <Tab.Screen name={homeName} component={HomeScreen} />
         <Tab.Screen name={detailsName} component={DetailsScreen} />
+        <Tab.Screen name={prepName} component={PrepScreen} />
         <Tab.Screen name={settingsName} component={SettingsScreen} />
       </Tab.Navigator>
     </NavigationContainer>

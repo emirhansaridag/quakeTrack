@@ -6,25 +6,7 @@ import { Button, StyleSheet, Text, View } from "react-native";
 import MapView, { Callout, Marker, PROVIDER_GOOGLE } from "react-native-maps";
 import * as Location from "expo-location";
 import { fetchData } from "../../api";
-
-let locationsOfInterest = [
-  {
-    title: "First",
-    location: {
-      latitude: -27.2,
-      longitude: 145,
-    },
-    description: "My First Marker",
-  },
-  {
-    title: "Second",
-    location: {
-      latitude: -30.2,
-      longitude: 150,
-    },
-    description: "My Second Marker",
-  },
-];
+import { fetchLocationForEarthquake } from "../../api";
 
 export default function DetailsScreen({ navigation }) {
   const [quakes, setQuakes] = useState([]);

@@ -44,6 +44,27 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 5,
   },
+  title: {
+    fontSize: 40,
+    color: "#fc6603",
+    paddingVertical: 8,
+    marginBottom: 5,
+    alignSelf: "flex-start",
+  },
+  card3: {
+    flexDirection: "column",
+    alignItems: "flex-start",
+  },
+
+  infoTitle: {
+    fontSize: 23,
+    marginVertical: 10,
+    marginHorizontal: 8,
+  },
+  info: {
+    fontSize: 15,
+    marginBottom: 10,
+  },
 });
 
 export default styles;
